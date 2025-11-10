@@ -1,0 +1,95 @@
+/* Importando as variáveis de cor definidas em index.css (Assumindo que estão acessíveis) */
+:root {
+  --halloween-orange: #ff6600;
+  --halloween-dark: #1f0f29; 
+  --background-color: var(--halloween-dark);
+  --spooky-accent: #8a2be2;
+  --spooky-green: #39ff14;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem; /* Espaçamento interno em torno do seu formulário */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  /*Adiciona um fundo levemente diferente ao redor do Card */
+  background-color: rgba(0, 0, 0, 0.1); 
+  border-radius: 12px;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+/* Efeito de Sombra Assustadora (Roxo) ao passar o mouse */
+.logo:hover {
+  filter: drop-shadow(0 0 2em var(--spooky-accent));
+}
+
+/* Efeito de Sombra React: Mantendo o verde, mas usando nosso verde neon */
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em var(--spooky-green));
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 3em;
+  border-radius: 12px;
+
+  /* 1. MÁXIMO DE VISIBILIDADE E FOSCO: Aumente a opacidade e o blur */
+  /* Aumentando a opacidade para 40% para tornar o vidro MUITO mais visível */
+  background-color: rgba(255, 255, 255, 0.40); 
+  backdrop-filter: blur(15px); /* Aumente o desfoque para um visual mais sólido */
+  -webkit-backdrop-filter: blur(15px); 
+
+  /* 2. BORDA DE ALTO CONTRASTE: Borda mais grossa e visível */
+  border: 2px solid rgba(255, 255, 255, 0.7); /* Borda mais grossa e clara */
+
+  /* 3. MÁXIMO DE BRILHO (O Efeito "SPOOKY GLOW") */
+  box-shadow: 
+    /* Aumenta a sombra escura para PROFUNDIDADE máxima */
+    0 15px 40px rgba(0, 0, 0, 0.9), 
+    
+    /* Brilho INTENSO Roxo/Laranja para o toque de Halloween */
+    0 0 30px var(--spooky-accent), /* Brilho principal forte (Roxo) */
+    0 0 50px var(--halloween-orange); /* Brilho secundário muito forte (Laranja) */
+  
+  /* Garante que o texto seja totalmente branco para o contraste máximo */
+  color: #FFFFFF; 
+  
+  /* ... restante do código (animações) ... */
+}
+
+/* Elementos como botões recebem contraste */
+button {
+    /* Fundo do botão mais sólido para contraste */
+    background-color: rgba(30, 30, 30, 0.7); 
+    color: var(--halloween-orange);
+    /* ... (restante do estilo do botão) ... */
+}
+
+.read-the-docs {
+  /* Cor Cinza mais escura, mas com um toque de Roxo/Laranja */
+  color: var(--halloween-orange);
+  opacity: 0.7; /* Mantém um tom sutil de "leia a documentação" */
+}
